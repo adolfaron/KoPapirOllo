@@ -6,7 +6,7 @@ h1, h2, h3{
     text-align: center;
 }
 img{
-    width: 200px ;
+    width:25% ;
     border: 5px solid #FFFFFF;
     border-radius: 15%;
     transition: all .2s;
