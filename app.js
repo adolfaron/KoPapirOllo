@@ -47,6 +47,7 @@ function belepes(){
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]/.test(emailCim)){
         console.log("Rossz e-mail");
+        kiir = "Nem megfelelő formátumú e-mail"
         return
     }
     document.getElementById("app").style.display = "";
