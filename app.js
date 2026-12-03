@@ -6,8 +6,10 @@ let nev;
 let emailCim;
 let kijott = false;
 let kiir = "";
+let adatok = [];
 
 document.addEventListener("DOMContentLoaded", () => {
+    //localStorage.removeItem("adatok");console.log("adatok törölve")
     if(nev == null || emailCim == null){
         document.getElementById("app").style.display = "none";
     }
@@ -15,10 +17,23 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("form").style.display = "none";
     }
     frissit();
+    adatok = JSON.parse(localStorage.getItem("adatok"))
+    if (adatok == null){
+        adatok = [
+            {
+                nev: "superadmin",
+                email: "superadmin@admin.hu",
+                nyeresSzam: 0
+            }
+        ]
+        localStorage.setItem("adatok", JSON.stringify(adatok))
+        console.log("adatok mentve")
+        
+    }
 
 })
 
-function belepes(){
+function regisztralas(){
     let form = document.getElementById("form");
 
     if (!form.reportValidity()) {
@@ -51,9 +66,37 @@ function belepes(){
         frissit()
         return
     }
-    document.getElementById("app").style.display = "";
-    frissit();
-    document.getElementById("form").style.display = "none";
+
+    let ujfelh = {};
+    ujfelh.nev = nev;
+    ujfelh.email = emailCim;
+    ujfelh.nyeresSzam = 0;
+    let hiba = false;
+    adatok.forEach(adat =>{
+        if (adat.nev == nev){
+            kiir = "ilyen név már létezik, adjon meg másikat!"
+            console.log("már van név")
+            hiba = true
+        }
+        else if(adat.email == emailCim){
+            kiir = "ilyen e-mail címmel már van regisztrált felhasználó, adjon meg másikat!"
+            console.log("már van emailcím")
+            hiba = true
+        }
+        frissit();
+        
+    })
+    if (!hiba){
+        adatok.push(ujfelh)
+        localStorage.setItem("adatok", JSON.stringify(adatok))
+        console.log("adatok mentve")
+
+        document.getElementById("app").style.display = "";
+        frissit();
+        document.getElementById("form").style.display = "none";
+    }
+
+    
 }
 
 function kepkatt(kepId, id){
