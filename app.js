@@ -28,9 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ]
         localStorage.setItem("adatok", JSON.stringify(adatok))
         console.log("adatok mentve")
-        
     }
-
 })
 
 function regisztralas(){
@@ -99,6 +97,37 @@ function regisztralas(){
     
 }
 
+function bejelentkezes(){
+    
+    emailCim = document.getElementById("emailBe").value;
+    nev = document.getElementById("nevBe").value;
+    if (emailCim == "" || nev == ""){
+        console.log("rossz név")
+        kiir ="Név és E-mail cím megadása kötelező!";
+        frissit();
+        return;
+    }
+
+    
+    let hiba = true;
+    adatok.forEach(adat =>{
+        if (adat.nev == nev && adat.email == emailCim){
+            console.log("Sikeres bejelentkezés")
+            hiba = false
+        }
+        
+    })
+    if (!hiba){
+        document.getElementById("app").style.display = "";
+        frissit();
+        document.getElementById("form").style.display = "none";
+    }
+    else{
+        kiir = "Nincs ilyen felhasználónév és e-mail pár!"
+        frissit();
+    }
+}
+
 function kepkatt(kepId, id){
     if (kijott) return;
     let kepek = document.querySelectorAll(".lehetosegek img")
@@ -123,6 +152,13 @@ function kepkatt(kepId, id){
         kijott = true;
         eredmeny = nev+"nyerte a játékot!";
         ujrakezd.style.display = "block";
+        adatok.forEach(adat =>{
+            if (adat.nev == nev){
+                adat.nyeresSzam++;
+            }
+        });
+        localStorage.setItem("adatok", JSON.stringify(adatok))
+        console.log("adatok mentve")
     }
     else if(gepPont >= 10){
         kijott = true;  
