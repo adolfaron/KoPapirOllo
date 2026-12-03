@@ -26,8 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 nyeresSzam: 0
             }
         ]
-        localStorage.setItem("adatok", JSON.stringify(adatok))
-        console.log("adatok mentve")
+        mentes();
     }
 })
 
@@ -86,8 +85,7 @@ function regisztralas(){
     })
     if (!hiba){
         adatok.push(ujfelh)
-        localStorage.setItem("adatok", JSON.stringify(adatok))
-        console.log("adatok mentve")
+        mentes();
 
         document.getElementById("app").style.display = "";
         frissit();
@@ -157,8 +155,7 @@ function kepkatt(kepId, id){
                 adat.nyeresSzam++;
             }
         });
-        localStorage.setItem("adatok", JSON.stringify(adatok))
-        console.log("adatok mentve")
+        mentes();
     }
     else if(gepPont >= 10){
         kijott = true;  
@@ -206,4 +203,9 @@ function frissit() {
         nev,
         kiir
     });
+}
+
+function mentes(){
+    localStorage.setItem("adatok", JSON.stringify(adatok))
+    console.log("adatok mentve")
 }
