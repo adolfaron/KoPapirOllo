@@ -66,15 +66,17 @@ function regisztralas(){
     ujfelh.nev = nev;
     ujfelh.email = emailCim;
     ujfelh.nyeresSzam = 0;
+    
     try{
         adatok.forEach(adat =>{
             if (adat.nev == nev){
-                 throw new Error( "ilyen név már létezik, adjon meg másikat!")
                 console.log("már van név")
+                throw new Error( "ilyen név már létezik, adjon meg másikat!")
+                
             }
             else if(adat.email == emailCim){
-                 throw new Error( "ilyen e-mail címmel már van regisztrált felhasználó, adjon meg másikat!")
                 console.log("már van emailcím")
+                throw new Error( "ilyen e-mail címmel már van regisztrált felhasználó, adjon meg másikat!")
             }
             frissit();
             
@@ -82,7 +84,7 @@ function regisztralas(){
     }
     catch
     {
-        kiir =hiba.message
+        kiir = hiba.message
         frissit();
         return
     }
