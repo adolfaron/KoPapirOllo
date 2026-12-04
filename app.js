@@ -33,64 +33,65 @@ document.addEventListener("DOMContentLoaded", () => {
 function regisztralas(){
     let form = document.getElementById("form");
 
-    if (!form.reportValidity()) {
-        return;
+    try{
+        if (!form.reportValidity()) {
+            return;
+        }
+        emailCim = document.getElementById("emailBe").value;
+        nev = document.getElementById("nevBe").value;
+        if (emailCim == "" || nev == ""){
+            console.log("rossz név")
+            throw new Error("Név és E-mail cím megadása kötelező!")
+        }
+        
+        if (!/^\p{L}+$/u.test(nev)){
+            console.log("nem csak betű")
+            throw new Error("A névba csak betűk lehetnek!")
+        }
+        if (nev.length < 8 || nev.length > 20){
+            console.log("rossz név hossz")
+            throw new Error("nem megfelelő hosszúságú név (8-20)")
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]/.test(emailCim)){
+            console.log("Rossz e-mail");
+            throw new Error("Nem megfelelő formátumú e-mail")
+        }
     }
-    emailCim = document.getElementById("emailBe").value;
-    nev = document.getElementById("nevBe").value;
-    if (emailCim == "" || nev == ""){
-        console.log("rossz név")
-        kiir ="Név és E-mail cím megadása kötelező!";
-        frissit();
-        return;
-    }
-    
-    if (!/^\p{L}+$/u.test(nev)){
-        console.log("nem csak betű")
-        kiir ="A névba csak betűk lehetnek!";
+    catch (hiba){
+        kiir =hiba.message
         frissit();
         return
     }
-    if (nev.length < 8 || nev.length > 20){
-        console.log("rossz név hossz")
-        kiir ="nem megfelelő hosszúságú név (8-20)"
-        frissit();
-        return
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]/.test(emailCim)){
-        console.log("Rossz e-mail");
-        kiir = "Nem megfelelő formátumú e-mail"
-        frissit()
-        return
-    }
-
     let ujfelh = {};
     ujfelh.nev = nev;
     ujfelh.email = emailCim;
     ujfelh.nyeresSzam = 0;
-    let hiba = false;
-    adatok.forEach(adat =>{
-        if (adat.nev == nev){
-            kiir = "ilyen név már létezik, adjon meg másikat!"
-            console.log("már van név")
-            hiba = true
-        }
-        else if(adat.email == emailCim){
-            kiir = "ilyen e-mail címmel már van regisztrált felhasználó, adjon meg másikat!"
-            console.log("már van emailcím")
-            hiba = true
-        }
-        frissit();
-        
-    })
-    if (!hiba){
-        adatok.push(ujfelh)
-        mentes();
-
-        document.getElementById("app").style.display = "";
-        frissit();
-        document.getElementById("form").style.display = "none";
+    try{
+        adatok.forEach(adat =>{
+            if (adat.nev == nev){
+                 throw new Error( "ilyen név már létezik, adjon meg másikat!")
+                console.log("már van név")
+            }
+            else if(adat.email == emailCim){
+                 throw new Error( "ilyen e-mail címmel már van regisztrált felhasználó, adjon meg másikat!")
+                console.log("már van emailcím")
+            }
+            frissit();
+            
+        })
     }
+    catch
+    {
+        kiir =hiba.message
+        frissit();
+        return
+    }
+    adatok.push(ujfelh)
+    mentes();
+
+    document.getElementById("app").style.display = "";
+    frissit();
+    document.getElementById("form").style.display = "none";
 
     
 }
